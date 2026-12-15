@@ -1,0 +1,60 @@
+VIGA XZ PRO 1.0 — Android (base V54 HUD)
+Autor identificado dentro de la aplicación: Univ. Ronal Grabiel Apaza.
+
+IMPORTANTE: este ZIP contiene el proyecto fuente, NO es un APK.
+El SDK de Android no está disponible en el entorno en que se preparó.
+No se ha podido compilar ni instalar en un dispositivo real. El SDK y Gradle no están disponibles; la descarga del SDK está bloqueada.
+
+CARACTERÍSTICAS DEL PROYECTO
+- Android 8.0 (API 26) o superior, sujeto a WebView actualizado.
+- Interfaz V54 completa, visor 2D/3D, incisos A-D y animaciones.
+- Sin navegador externo y sin conexión para las funciones locales.
+- HTML incluido en assets; se eliminó la única dependencia de fuentes web.
+- Guardado PDF nativo: PDF > Preparar PDF > Guardar PDF en Android.
+- El selector del sistema permite escoger Descargas u otra carpeta.
+- Grabación WebM si Android System WebView admite MediaRecorder.
+- No solicita acceso general a archivos, Internet, cámara ni micrófono.
+- Los ejercicios guardados en Carpeta se conservan en el almacenamiento
+  local de la app. Los guardados del navegador no se migran automáticamente.
+- La exportación nativa reemplaza las rutas de descarga del navegador.
+
+OPCIÓN 1 — ANDROID STUDIO (computadora)
+1. Descomprime el ZIP.
+2. Instala Android Studio desde https://developer.android.com/studio
+3. Abre la carpeta VIGA_XZ_Android (la que contiene settings.gradle).
+4. Usa JDK 17 y Gradle 8.9 (el proyecto usa Android Gradle Plugin 8.7.3).
+   Si Android Studio solicita un Gradle wrapper, selecciona Gradle 8.9
+   instalado localmente, o ejecuta 'gradle wrapper --gradle-version 8.9'
+   desde esa carpeta con Gradle 8.9 instalado.
+5. Instala Android SDK Platform 35 y Build Tools 35.0.0 desde SDK Manager.
+6. Sincroniza el proyecto. Ejecuta Build > Build APK(s), o en terminal:
+      gradle :app:assembleDebug
+7. El APK firmado para pruebas quedará en:
+      app/build/outputs/apk/debug/app-debug.apk
+8. Transfiérelo al dispositivo Android e instálalo. Permite la instalación
+   desde la fuente que estés utilizando únicamente si confías en el archivo.
+   La compilación requiere Internet para descargar dependencias.
+
+OPCIÓN 2 — GITHUB ACTIONS (sin Android Studio instalado)
+Se incluye .github/workflows/android.yml. Crea un repositorio privado en
+GitHub y carga el CONTENIDO de VIGA_XZ_Android en su raíz, incluyendo
+la carpeta oculta .github. En Actions, ejecuta «Compilar APK Android»
+si no se inició automáticamente. Cuando el trabajo termine correctamente,
+abre su artifact «VIGA-XZ-PRO-V54». Descarga y descomprime el artifact:
+contiene app-debug.apk. GitHub requiere cuenta y Actions habilitadas.
+La compilación utiliza la firma de depuración del runner: para distribuir
+actualizaciones conservando los datos conviene una firma estable propia.
+
+PRUEBA RECOMENDADA ANTES DE USAR
+1. Viga biapoyada de 8 m con carga vertical central de 20 tf:
+   reacciones 10 tf cada una, momento máximo 40 tf·m.
+2. Cambia de inciso y gira el modelo 3D.
+3. Guarda un ejercicio, cierra la aplicación y vuelve a abrirlo.
+4. Exporta un PDF, escoge Descargas y ábrelo desde el gestor de archivos.
+5. Verifica la grabación si tu versión de WebView la admite.
+
+El proyecto es para pruebas personales, no un paquete publicado en Play Store.
+Para publicación se requiere generar un AAB firmado con una clave propia y
+cumplir los requisitos de Google Play. No se incluyen claves privadas.
+V54 incluye rueda táctil de extremos M/V con signos reales, flecha de corte sincronizada y controles de flexión 3D. No se ha compilado el APK en este entorno.
+La aplicación es didáctica; verifica los resultados de ingeniería independientemente antes de su uso profesional.
