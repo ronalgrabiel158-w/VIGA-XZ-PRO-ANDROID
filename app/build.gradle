@@ -3,7 +3,7 @@ android {
     namespace 'bo.vigaxz.pro'
     compileSdk 35
     defaultConfig {
-        applicationId 'bo.vigaxz.pro'
+        applicationId 'bo.vigaxz.pro.v54'
         minSdk 26
         targetSdk 35
         versionCode 54
